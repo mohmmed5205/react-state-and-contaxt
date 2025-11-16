@@ -1,23 +1,26 @@
-import logo from './logo.svg';
 import './App.css';
-
-function App() {
+import { LonForem } from './LonForem';
+import { userContext } from './Contexts/userContext';
+import { Route ,Routes } from 'react-router-dom';
+function App(){
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+    <userContext.Provider value={{
+      userName:"moh2505",
+      name:"mohmmed",
+      email:"moh@gmail.com",
+      phoneNumber:"0580445205"
+
+    }}>
+       <div className="App" style={{marginTop:"250px"}}>
+     <LonForem />
+    </div>
+  
+    </userContext.Provider>
+
+    <Routes>
+      <Route path='/halloo' element={<h1>ygtuy </h1>}/>
+    </Routes>
     </div>
   );
 }
